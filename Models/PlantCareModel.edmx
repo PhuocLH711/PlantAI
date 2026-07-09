@@ -1,0 +1,763 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="plantaiModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="ai_histories">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="answer" Type="nvarchar(max)" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="health_score" Type="float" />
+          <Property Name="question" Type="nvarchar(max)" />
+          <Property Name="plant_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="blogs">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="content" Type="nvarchar(max)" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="thumbnail" Type="varchar" MaxLength="255" />
+          <Property Name="title" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="user_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="care_diaries">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="fertilizing" Type="bit" />
+          <Property Name="image_url" Type="varchar" MaxLength="255" />
+          <Property Name="note" Type="varchar" MaxLength="255" />
+          <Property Name="pesticide" Type="bit" />
+          <Property Name="watering" Type="bit" />
+          <Property Name="plant_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="description" Type="varchar" MaxLength="255" />
+          <Property Name="name" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="diseases">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="cause" Type="varchar" MaxLength="255" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="disease_name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="image_url" Type="varchar" MaxLength="255" />
+          <Property Name="symptom" Type="varchar" MaxLength="255" />
+          <Property Name="treatment" Type="varchar" MaxLength="255" />
+          <Property Name="plant_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="growth_records">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="growth_stage" Type="varchar" MaxLength="255" />
+          <Property Name="height" Type="float" />
+          <Property Name="image_url" Type="varchar" MaxLength="255" />
+          <Property Name="leaf_count" Type="int" />
+          <Property Name="note" Type="varchar" MaxLength="255" />
+          <Property Name="recorded_at" Type="datetime2" Precision="6" />
+          <Property Name="plant_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="notifications">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="is_read" Type="bit" />
+          <Property Name="message" Type="varchar" MaxLength="255" />
+          <Property Name="title" Type="varchar" MaxLength="255" />
+          <Property Name="user_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="plant_images">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="image_url" Type="varchar" MaxLength="255" />
+          <Property Name="note" Type="varchar" MaxLength="255" />
+          <Property Name="uploaded_at" Type="datetime2" Precision="6" />
+          <Property Name="plant_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="plants">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="description" Type="varchar" MaxLength="255" />
+          <Property Name="plant_name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="scientific_name" Type="varchar" MaxLength="255" />
+          <Property Name="status" Type="varchar" MaxLength="255" />
+          <Property Name="category_id" Type="bigint" />
+          <Property Name="user_id" Type="bigint" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="avatar" Type="varchar" MaxLength="255" />
+          <Property Name="created_at" Type="datetime2" Precision="6" />
+          <Property Name="email" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="enabled" Type="bit" Nullable="false" />
+          <Property Name="full_name" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="password" Type="varchar" MaxLength="255" Nullable="false" />
+          <Property Name="role" Type="varchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <Association Name="FK76diq78wengofajr3w2r51q5a">
+          <End Role="plants" Type="Self.plants" Multiplicity="0..1" />
+          <End Role="ai_histories" Type="Self.ai_histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ai_histories">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK9y21adhxn0ayjhfocscqox7bh">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="notifications" Type="Self.notifications" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="notifications">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKgk96wou3hd3xfgqlisa1e0lyc">
+          <End Role="categories" Type="Self.categories" Multiplicity="0..1" />
+          <End Role="plants" Type="Self.plants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categories">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plants">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKnqigqlaht9ncf9b3coty0vs61">
+          <End Role="plants" Type="Self.plants" Multiplicity="0..1" />
+          <End Role="growth_records" Type="Self.growth_records" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="growth_records">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKnt82jwvlv28j8qwf6axwyihkn">
+          <End Role="plants" Type="Self.plants" Multiplicity="0..1" />
+          <End Role="care_diaries" Type="Self.care_diaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="care_diaries">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKobr4pknd4t8mj5brx0du97c3j">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="plants" Type="Self.plants" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plants">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKote6okhwlnrth5ua7f1qygxsa">
+          <End Role="plants" Type="Self.plants" Multiplicity="0..1" />
+          <End Role="plant_images" Type="Self.plant_images" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plant_images">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKpg4damav6db6a6fh5peylcni5">
+          <End Role="users" Type="Self.users" Multiplicity="0..1" />
+          <End Role="blogs" Type="Self.blogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="blogs">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKtedn2phbnefypd1e59xyu9jyo">
+          <End Role="plants" Type="Self.plants" Multiplicity="0..1" />
+          <End Role="diseases" Type="Self.diseases" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="diseases">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="plantaiModelStoreContainer">
+          <EntitySet Name="ai_histories" EntityType="Self.ai_histories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="blogs" EntityType="Self.blogs" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="care_diaries" EntityType="Self.care_diaries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="diseases" EntityType="Self.diseases" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="growth_records" EntityType="Self.growth_records" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="notifications" EntityType="Self.notifications" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="plant_images" EntityType="Self.plant_images" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="plants" EntityType="Self.plants" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK76diq78wengofajr3w2r51q5a" Association="Self.FK76diq78wengofajr3w2r51q5a">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="ai_histories" EntitySet="ai_histories" />
+          </AssociationSet>
+          <AssociationSet Name="FK9y21adhxn0ayjhfocscqox7bh" Association="Self.FK9y21adhxn0ayjhfocscqox7bh">
+            <End Role="users" EntitySet="users" />
+            <End Role="notifications" EntitySet="notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FKgk96wou3hd3xfgqlisa1e0lyc" Association="Self.FKgk96wou3hd3xfgqlisa1e0lyc">
+            <End Role="categories" EntitySet="categories" />
+            <End Role="plants" EntitySet="plants" />
+          </AssociationSet>
+          <AssociationSet Name="FKnqigqlaht9ncf9b3coty0vs61" Association="Self.FKnqigqlaht9ncf9b3coty0vs61">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="growth_records" EntitySet="growth_records" />
+          </AssociationSet>
+          <AssociationSet Name="FKnt82jwvlv28j8qwf6axwyihkn" Association="Self.FKnt82jwvlv28j8qwf6axwyihkn">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="care_diaries" EntitySet="care_diaries" />
+          </AssociationSet>
+          <AssociationSet Name="FKobr4pknd4t8mj5brx0du97c3j" Association="Self.FKobr4pknd4t8mj5brx0du97c3j">
+            <End Role="users" EntitySet="users" />
+            <End Role="plants" EntitySet="plants" />
+          </AssociationSet>
+          <AssociationSet Name="FKote6okhwlnrth5ua7f1qygxsa" Association="Self.FKote6okhwlnrth5ua7f1qygxsa">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="plant_images" EntitySet="plant_images" />
+          </AssociationSet>
+          <AssociationSet Name="FKpg4damav6db6a6fh5peylcni5" Association="Self.FKpg4damav6db6a6fh5peylcni5">
+            <End Role="users" EntitySet="users" />
+            <End Role="blogs" EntitySet="blogs" />
+          </AssociationSet>
+          <AssociationSet Name="FKtedn2phbnefypd1e59xyu9jyo" Association="Self.FKtedn2phbnefypd1e59xyu9jyo">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="diseases" EntitySet="diseases" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="plantaiModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="ai_histories">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="health_score" Type="Double" />
+          <Property Name="question" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="plant_id" Type="Int64" />
+          <NavigationProperty Name="plant" Relationship="Self.FK76diq78wengofajr3w2r51q5a" FromRole="ai_histories" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="blog">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="content" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="thumbnail" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="user_id" Type="Int64" />
+          <NavigationProperty Name="user" Relationship="Self.FKpg4damav6db6a6fh5peylcni5" FromRole="blogs" ToRole="users" />
+        </EntityType>
+        <EntityType Name="care_diaries">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="fertilizing" Type="Boolean" />
+          <Property Name="image_url" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="note" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="pesticide" Type="Boolean" />
+          <Property Name="watering" Type="Boolean" />
+          <Property Name="plant_id" Type="Int64" />
+          <NavigationProperty Name="plant" Relationship="Self.FKnt82jwvlv28j8qwf6axwyihkn" FromRole="care_diaries" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="category">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="plants" Relationship="Self.FKgk96wou3hd3xfgqlisa1e0lyc" FromRole="categories" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="disease">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="cause" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="disease_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="image_url" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="symptom" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="treatment" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="plant_id" Type="Int64" />
+          <NavigationProperty Name="plant" Relationship="Self.FKtedn2phbnefypd1e59xyu9jyo" FromRole="diseases" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="growth_records">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="growth_stage" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="height" Type="Double" />
+          <Property Name="image_url" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="leaf_count" Type="Int32" />
+          <Property Name="note" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="recorded_at" Type="DateTime" Precision="6" />
+          <Property Name="plant_id" Type="Int64" />
+          <NavigationProperty Name="plant" Relationship="Self.FKnqigqlaht9ncf9b3coty0vs61" FromRole="growth_records" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="notification">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="is_read" Type="Boolean" />
+          <Property Name="message" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="title" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="user_id" Type="Int64" />
+          <NavigationProperty Name="user" Relationship="Self.FK9y21adhxn0ayjhfocscqox7bh" FromRole="notifications" ToRole="users" />
+        </EntityType>
+        <EntityType Name="plant_images">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="image_url" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="note" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="uploaded_at" Type="DateTime" Precision="6" />
+          <Property Name="plant_id" Type="Int64" />
+          <NavigationProperty Name="plant" Relationship="Self.FKote6okhwlnrth5ua7f1qygxsa" FromRole="plant_images" ToRole="plants" />
+        </EntityType>
+        <EntityType Name="plant">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="description" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="plant_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="scientific_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="status" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="category_id" Type="Int64" />
+          <Property Name="user_id" Type="Int64" />
+          <NavigationProperty Name="ai_histories" Relationship="Self.FK76diq78wengofajr3w2r51q5a" FromRole="plants" ToRole="ai_histories" />
+          <NavigationProperty Name="care_diaries" Relationship="Self.FKnt82jwvlv28j8qwf6axwyihkn" FromRole="plants" ToRole="care_diaries" />
+          <NavigationProperty Name="category" Relationship="Self.FKgk96wou3hd3xfgqlisa1e0lyc" FromRole="plants" ToRole="categories" />
+          <NavigationProperty Name="diseases" Relationship="Self.FKtedn2phbnefypd1e59xyu9jyo" FromRole="plants" ToRole="diseases" />
+          <NavigationProperty Name="growth_records" Relationship="Self.FKnqigqlaht9ncf9b3coty0vs61" FromRole="plants" ToRole="growth_records" />
+          <NavigationProperty Name="plant_images" Relationship="Self.FKote6okhwlnrth5ua7f1qygxsa" FromRole="plants" ToRole="plant_images" />
+          <NavigationProperty Name="user" Relationship="Self.FKobr4pknd4t8mj5brx0du97c3j" FromRole="plants" ToRole="users" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="user">
+          <Key>
+            <PropertyRef Name="id" />
+          </Key>
+          <Property Name="id" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="avatar" Type="String" MaxLength="255" FixedLength="false" Unicode="false" />
+          <Property Name="created_at" Type="DateTime" Precision="6" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="enabled" Type="Boolean" Nullable="false" />
+          <Property Name="full_name" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="role" Type="String" MaxLength="255" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="blogs" Relationship="Self.FKpg4damav6db6a6fh5peylcni5" FromRole="users" ToRole="blogs" />
+          <NavigationProperty Name="notifications" Relationship="Self.FK9y21adhxn0ayjhfocscqox7bh" FromRole="users" ToRole="notifications" />
+          <NavigationProperty Name="plants" Relationship="Self.FKobr4pknd4t8mj5brx0du97c3j" FromRole="users" ToRole="plants" />
+        </EntityType>
+        <Association Name="FK76diq78wengofajr3w2r51q5a">
+          <End Role="plants" Type="Self.plant" Multiplicity="0..1" />
+          <End Role="ai_histories" Type="Self.ai_histories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="ai_histories">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKpg4damav6db6a6fh5peylcni5">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="blogs" Type="Self.blog" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="blogs">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKnt82jwvlv28j8qwf6axwyihkn">
+          <End Role="plants" Type="Self.plant" Multiplicity="0..1" />
+          <End Role="care_diaries" Type="Self.care_diaries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="care_diaries">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKgk96wou3hd3xfgqlisa1e0lyc">
+          <End Role="categories" Type="Self.category" Multiplicity="0..1" />
+          <End Role="plants" Type="Self.plant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categories">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plants">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKtedn2phbnefypd1e59xyu9jyo">
+          <End Role="plants" Type="Self.plant" Multiplicity="0..1" />
+          <End Role="diseases" Type="Self.disease" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="diseases">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKnqigqlaht9ncf9b3coty0vs61">
+          <End Role="plants" Type="Self.plant" Multiplicity="0..1" />
+          <End Role="growth_records" Type="Self.growth_records" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="growth_records">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK9y21adhxn0ayjhfocscqox7bh">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="notifications" Type="Self.notification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="notifications">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKote6okhwlnrth5ua7f1qygxsa">
+          <End Role="plants" Type="Self.plant" Multiplicity="0..1" />
+          <End Role="plant_images" Type="Self.plant_images" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="plants">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plant_images">
+              <PropertyRef Name="plant_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FKobr4pknd4t8mj5brx0du97c3j">
+          <End Role="users" Type="Self.user" Multiplicity="0..1" />
+          <End Role="plants" Type="Self.plant" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="id" />
+            </Principal>
+            <Dependent Role="plants">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="plantaiEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="ai_histories" EntityType="Self.ai_histories" />
+          <EntitySet Name="blogs" EntityType="Self.blog" />
+          <EntitySet Name="care_diaries" EntityType="Self.care_diaries" />
+          <EntitySet Name="categories" EntityType="Self.category" />
+          <EntitySet Name="diseases" EntityType="Self.disease" />
+          <EntitySet Name="growth_records" EntityType="Self.growth_records" />
+          <EntitySet Name="notifications" EntityType="Self.notification" />
+          <EntitySet Name="plant_images" EntityType="Self.plant_images" />
+          <EntitySet Name="plants" EntityType="Self.plant" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <EntitySet Name="users" EntityType="Self.user" />
+          <AssociationSet Name="FK76diq78wengofajr3w2r51q5a" Association="Self.FK76diq78wengofajr3w2r51q5a">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="ai_histories" EntitySet="ai_histories" />
+          </AssociationSet>
+          <AssociationSet Name="FKpg4damav6db6a6fh5peylcni5" Association="Self.FKpg4damav6db6a6fh5peylcni5">
+            <End Role="users" EntitySet="users" />
+            <End Role="blogs" EntitySet="blogs" />
+          </AssociationSet>
+          <AssociationSet Name="FKnt82jwvlv28j8qwf6axwyihkn" Association="Self.FKnt82jwvlv28j8qwf6axwyihkn">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="care_diaries" EntitySet="care_diaries" />
+          </AssociationSet>
+          <AssociationSet Name="FKgk96wou3hd3xfgqlisa1e0lyc" Association="Self.FKgk96wou3hd3xfgqlisa1e0lyc">
+            <End Role="categories" EntitySet="categories" />
+            <End Role="plants" EntitySet="plants" />
+          </AssociationSet>
+          <AssociationSet Name="FKtedn2phbnefypd1e59xyu9jyo" Association="Self.FKtedn2phbnefypd1e59xyu9jyo">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="diseases" EntitySet="diseases" />
+          </AssociationSet>
+          <AssociationSet Name="FKnqigqlaht9ncf9b3coty0vs61" Association="Self.FKnqigqlaht9ncf9b3coty0vs61">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="growth_records" EntitySet="growth_records" />
+          </AssociationSet>
+          <AssociationSet Name="FK9y21adhxn0ayjhfocscqox7bh" Association="Self.FK9y21adhxn0ayjhfocscqox7bh">
+            <End Role="users" EntitySet="users" />
+            <End Role="notifications" EntitySet="notifications" />
+          </AssociationSet>
+          <AssociationSet Name="FKote6okhwlnrth5ua7f1qygxsa" Association="Self.FKote6okhwlnrth5ua7f1qygxsa">
+            <End Role="plants" EntitySet="plants" />
+            <End Role="plant_images" EntitySet="plant_images" />
+          </AssociationSet>
+          <AssociationSet Name="FKobr4pknd4t8mj5brx0du97c3j" Association="Self.FKobr4pknd4t8mj5brx0du97c3j">
+            <End Role="users" EntitySet="users" />
+            <End Role="plants" EntitySet="plants" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="plantaiModelStoreContainer" CdmEntityContainer="plantaiEntities">
+          <EntitySetMapping Name="ai_histories">
+            <EntityTypeMapping TypeName="plantaiModel.ai_histories">
+              <MappingFragment StoreEntitySet="ai_histories">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="answer" ColumnName="answer" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="health_score" ColumnName="health_score" />
+                <ScalarProperty Name="question" ColumnName="question" />
+                <ScalarProperty Name="plant_id" ColumnName="plant_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="blogs">
+            <EntityTypeMapping TypeName="plantaiModel.blog">
+              <MappingFragment StoreEntitySet="blogs">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="content" ColumnName="content" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="thumbnail" ColumnName="thumbnail" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="care_diaries">
+            <EntityTypeMapping TypeName="plantaiModel.care_diaries">
+              <MappingFragment StoreEntitySet="care_diaries">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="fertilizing" ColumnName="fertilizing" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="note" ColumnName="note" />
+                <ScalarProperty Name="pesticide" ColumnName="pesticide" />
+                <ScalarProperty Name="watering" ColumnName="watering" />
+                <ScalarProperty Name="plant_id" ColumnName="plant_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="categories">
+            <EntityTypeMapping TypeName="plantaiModel.category">
+              <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="diseases">
+            <EntityTypeMapping TypeName="plantaiModel.disease">
+              <MappingFragment StoreEntitySet="diseases">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="cause" ColumnName="cause" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="disease_name" ColumnName="disease_name" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="symptom" ColumnName="symptom" />
+                <ScalarProperty Name="treatment" ColumnName="treatment" />
+                <ScalarProperty Name="plant_id" ColumnName="plant_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="growth_records">
+            <EntityTypeMapping TypeName="plantaiModel.growth_records">
+              <MappingFragment StoreEntitySet="growth_records">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="growth_stage" ColumnName="growth_stage" />
+                <ScalarProperty Name="height" ColumnName="height" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="leaf_count" ColumnName="leaf_count" />
+                <ScalarProperty Name="note" ColumnName="note" />
+                <ScalarProperty Name="recorded_at" ColumnName="recorded_at" />
+                <ScalarProperty Name="plant_id" ColumnName="plant_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="notifications">
+            <EntityTypeMapping TypeName="plantaiModel.notification">
+              <MappingFragment StoreEntitySet="notifications">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="is_read" ColumnName="is_read" />
+                <ScalarProperty Name="message" ColumnName="message" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="plant_images">
+            <EntityTypeMapping TypeName="plantaiModel.plant_images">
+              <MappingFragment StoreEntitySet="plant_images">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="image_url" ColumnName="image_url" />
+                <ScalarProperty Name="note" ColumnName="note" />
+                <ScalarProperty Name="uploaded_at" ColumnName="uploaded_at" />
+                <ScalarProperty Name="plant_id" ColumnName="plant_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="plants">
+            <EntityTypeMapping TypeName="plantaiModel.plant">
+              <MappingFragment StoreEntitySet="plants">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="plant_name" ColumnName="plant_name" />
+                <ScalarProperty Name="scientific_name" ColumnName="scientific_name" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="plantaiModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="plantaiModel.user">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="id" ColumnName="id" />
+                <ScalarProperty Name="avatar" ColumnName="avatar" />
+                <ScalarProperty Name="created_at" ColumnName="created_at" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="enabled" ColumnName="enabled" />
+                <ScalarProperty Name="full_name" ColumnName="full_name" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="role" ColumnName="role" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

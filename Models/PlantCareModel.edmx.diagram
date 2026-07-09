@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="62ed3788824342b6b118b33a591b6550" Name="Diagram1">
+        <EntityTypeShape EntityType="plantaiModel.ai_histories" Width="1.5" PointX="8.25" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.blog" Width="1.5" PointX="3" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.care_diaries" Width="1.5" PointX="8.25" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.category" Width="1.5" PointX="3.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.disease" Width="1.5" PointX="8.25" PointY="11.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.growth_records" Width="1.5" PointX="8.25" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.notification" Width="1.5" PointX="3" PointY="13.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.plant_images" Width="1.5" PointX="8.25" PointY="18.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.plant" Width="1.5" PointX="6" PointY="11" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.sysdiagram" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="plantaiModel.user" Width="1.5" PointX="0.75" PointY="11.375" IsExpanded="true" />
+        <AssociationConnector Association="plantaiModel.FK76diq78wengofajr3w2r51q5a" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKpg4damav6db6a6fh5peylcni5" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKnt82jwvlv28j8qwf6axwyihkn" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKgk96wou3hd3xfgqlisa1e0lyc" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKtedn2phbnefypd1e59xyu9jyo" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKnqigqlaht9ncf9b3coty0vs61" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FK9y21adhxn0ayjhfocscqox7bh" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKote6okhwlnrth5ua7f1qygxsa" ManuallyRouted="false" />
+        <AssociationConnector Association="plantaiModel.FKobr4pknd4t8mj5brx0du97c3j" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
